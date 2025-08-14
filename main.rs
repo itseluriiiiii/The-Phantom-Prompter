@@ -9,8 +9,8 @@ use std::sync::{
 };
 use tokio::time::{sleep, Duration};
 
-const GEMINI_API_KEY: &str = "AIzaSyD0bOKHKxLIjl6dIdAzXiUvNUIR_z7_e04   ";
-const GEMINI_MODEL: &str = "gemini-1.5-flash";
+const GEMINI_API_KEY: &str = "YOUR_GEMINI_KEY_PLEASEEEEEEEE";
+const GEMINI_MODEL: &str = "gemini-1.5-flash"; //can use any model required.
 const HISTORY_LIMIT: usize = 8;
 const DIRECTIVE: &str = r#"
 You are THE WHISPERING TERMINAL: an interactive, second-person, psychological horror narrator.
@@ -49,7 +49,8 @@ async fn type_out(s: &str, delay_ms: u64) {
     println!();
 }
 
-async fn gemini_reply(client: &Client, history: &[String], user_cmd: &str) -> anyhow::Result<String> {
+async fn gemini_reply(client: &Client, history: &[String], user_cmd: &str) -> anyhow::Result<String> //replies
+    {
     let mut context = String::new();
     if !history.is_empty() {
         context.push_str("Recent scene log:\n");
@@ -105,7 +106,7 @@ async fn gemini_reply(client: &Client, history: &[String], user_cmd: &str) -> an
 async fn main() -> anyhow::Result<()> {
     banner().await;
 
-    if GEMINI_API_KEY == "YOUR_GEMINI_API_KEY_HERE" {
+    if GEMINI_API_KEY == "YOUR_GEMINI_KEY" {
         eprintln!(
             "{}",
             "⚠️  Add your Gemini API key to GEMINI_API_KEY in src/main.rs".yellow()
